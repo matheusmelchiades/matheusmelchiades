@@ -50,7 +50,7 @@ function draw(weeks, t) {
   const tot = weeks.map((wk) => wk.contributionDays.reduce((s, d) => s + d.contributionCount, 0));
   const max = Math.max(1, ...tot);
   const sm = tot.map((_, i) => (tot[Math.max(0, i - 1)] + 2 * tot[i] + tot[Math.min(tot.length - 1, i + 1)]) / 4);
-  const pts = sm.map((v, i) => [left + i * step + cell / 2, top - 6 - (v / max) * 30]);
+  const pts = sm.map((v, i) => [left + i * step + cell / 2, top - 6 - Math.sqrt(v / max) * 30]);
   let path = `M${pts[0][0]} ${pts[0][1].toFixed(1)}`;
   for (let i = 1; i < pts.length; i++) {
     const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], mx = (x0 + x1) / 2;
